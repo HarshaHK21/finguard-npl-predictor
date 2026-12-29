@@ -1,0 +1,1085 @@
+{
+  "dataset": {
+    "file": "data/Sri Lanka Bank Performance Data.csv",
+    "rows": 24,
+    "columns": 8,
+    "year_range": "1998-2021",
+    "target_column": "NPL_Ratio",
+    "feature_columns": [
+      "Log_Total_Assets",
+      "Capital_Adequacy",
+      "Credit_Deposit_Ratio",
+      "Efficiency_Ratio",
+      "Interest_Margin",
+      "ROA_After_Tax"
+    ],
+    "excluded_columns": [
+      "Year"
+    ]
+  },
+  "selection_criterion": "LOOCV RMSE (lower is better)",
+  "best_model": "Gradient Boosting (Regularized)",
+  "best_params": {
+    "max_depth": 2,
+    "min_samples_leaf": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 100,
+    "subsample": 0.8
+  },
+  "best_loocv": {
+    "mae": 1.2515,
+    "rmse": 1.5339,
+    "r2": 0.7817
+  },
+  "best_time_series": {
+    "mae": 2.1601,
+    "rmse": 2.8483,
+    "r2": -0.4596
+  },
+  "models": {
+    "Ridge Regression (Baseline)": {
+      "best_params": {
+        "alpha": 2.0
+      },
+      "loocv": {
+        "mae": 1.8673,
+        "rmse": 2.1295,
+        "r2": 0.5793
+      },
+      "loocv_predictions": [
+        13.8807,
+        12.2051,
+        12.4469,
+        12.1432,
+        11.7583,
+        10.4039,
+        9.7608,
+        10.7178,
+        8.6061,
+        10.1348,
+        9.0235,
+        8.2919,
+        10.522,
+        7.9718,
+        8.6843,
+        9.5072,
+        7.4854,
+        6.3022,
+        6.9335,
+        7.2203,
+        6.9527,
+        4.7269,
+        4.4971,
+        3.1166
+      ],
+      "time_series_split": {
+        "mae": 2.5483,
+        "rmse": 3.0652,
+        "r2": -0.6904
+      },
+      "time_series_predictions": [
+        {
+          "fold": 1,
+          "year": 2002,
+          "actual": 13.2,
+          "predicted": 11.6048
+        },
+        {
+          "fold": 1,
+          "year": 2003,
+          "actual": 11.5,
+          "predicted": 11.4872
+        },
+        {
+          "fold": 1,
+          "year": 2004,
+          "actual": 10.4,
+          "predicted": 15.5384
+        },
+        {
+          "fold": 1,
+          "year": 2005,
+          "actual": 8.8,
+          "predicted": 12.3703
+        },
+        {
+          "fold": 2,
+          "year": 2006,
+          "actual": 6.7,
+          "predicted": 11.3913
+        },
+        {
+          "fold": 2,
+          "year": 2007,
+          "actual": 6.7,
+          "predicted": 12.8661
+        },
+        {
+          "fold": 2,
+          "year": 2008,
+          "actual": 8.9,
+          "predicted": 12.4269
+        },
+        {
+          "fold": 2,
+          "year": 2009,
+          "actual": 10.4,
+          "predicted": 11.6271
+        },
+        {
+          "fold": 3,
+          "year": 2010,
+          "actual": 7.9,
+          "predicted": 10.6947
+        },
+        {
+          "fold": 3,
+          "year": 2011,
+          "actual": 6.8,
+          "predicted": 8.2485
+        },
+        {
+          "fold": 3,
+          "year": 2012,
+          "actual": 6.4,
+          "predicted": 9.2448
+        },
+        {
+          "fold": 3,
+          "year": 2013,
+          "actual": 9.3,
+          "predicted": 9.4088
+        },
+        {
+          "fold": 4,
+          "year": 2014,
+          "actual": 9.5,
+          "predicted": 7.2768
+        },
+        {
+          "fold": 4,
+          "year": 2015,
+          "actual": 6.4,
+          "predicted": 5.3665
+        },
+        {
+          "fold": 4,
+          "year": 2016,
+          "actual": 4.5,
+          "predicted": 5.5242
+        },
+        {
+          "fold": 4,
+          "year": 2017,
+          "actual": 4.3,
+          "predicted": 5.8574
+        },
+        {
+          "fold": 5,
+          "year": 2018,
+          "actual": 4.8,
+          "predicted": 6.4941
+        },
+        {
+          "fold": 5,
+          "year": 2019,
+          "actual": 5.5,
+          "predicted": 4.0714
+        },
+        {
+          "fold": 5,
+          "year": 2020,
+          "actual": 6.8,
+          "predicted": 2.8131
+        },
+        {
+          "fold": 5,
+          "year": 2021,
+          "actual": 6.5,
+          "predicted": 1.6074
+        }
+      ],
+      "time_series_folds": [
+        {
+          "fold": 1,
+          "train_years": "1998-2001",
+          "test_years": "2002-2005",
+          "n_train": 4,
+          "n_test": 4,
+          "mae": 2.5792,
+          "rmse": 3.2286,
+          "r2": -3.053
+        },
+        {
+          "fold": 2,
+          "train_years": "1998-2005",
+          "test_years": "2006-2009",
+          "n_train": 8,
+          "n_test": 4,
+          "mae": 3.9029,
+          "rmse": 4.3004,
+          "r2": -6.5273
+        },
+        {
+          "fold": 3,
+          "train_years": "1998-2009",
+          "test_years": "2010-2013",
+          "n_train": 12,
+          "n_test": 4,
+          "mae": 1.7992,
+          "rmse": 2.1221,
+          "r2": -2.5599
+        },
+        {
+          "fold": 4,
+          "train_years": "1998-2013",
+          "test_years": "2014-2017",
+          "n_train": 16,
+          "n_test": 4,
+          "mae": 1.4596,
+          "rmse": 1.5399,
+          "r2": 0.4557
+        },
+        {
+          "fold": 5,
+          "train_years": "1998-2017",
+          "test_years": "2018-2021",
+          "n_train": 20,
+          "n_test": 4,
+          "mae": 3.0005,
+          "rmse": 3.3445,
+          "r2": -16.6156
+        }
+      ]
+    },
+    "Gradient Boosting (Regularized)": {
+      "best_params": {
+        "max_depth": 2,
+        "min_samples_leaf": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 100,
+        "subsample": 0.8
+      },
+      "loocv": {
+        "mae": 1.2515,
+        "rmse": 1.5339,
+        "r2": 0.7817
+      },
+      "loocv_predictions": [
+        14.5592,
+        12.8587,
+        13.8803,
+        13.2538,
+        13.4081,
+        10.6933,
+        9.7471,
+        10.2392,
+        7.8208,
+        6.8304,
+        8.5129,
+        7.7258,
+        8.8272,
+        7.861,
+        8.3766,
+        8.0722,
+        6.32,
+        5.7076,
+        6.2977,
+        5.9081,
+        5.5995,
+        6.2518,
+        6.0851,
+        6.0476
+      ],
+      "time_series_split": {
+        "mae": 2.1601,
+        "rmse": 2.8483,
+        "r2": -0.4596
+      },
+      "time_series_predictions": [
+        {
+          "fold": 1,
+          "year": 2002,
+          "actual": 13.2,
+          "predicted": 14.2407
+        },
+        {
+          "fold": 1,
+          "year": 2003,
+          "actual": 11.5,
+          "predicted": 14.2407
+        },
+        {
+          "fold": 1,
+          "year": 2004,
+          "actual": 10.4,
+          "predicted": 14.2407
+        },
+        {
+          "fold": 1,
+          "year": 2005,
+          "actual": 8.8,
+          "predicted": 14.2407
+        },
+        {
+          "fold": 2,
+          "year": 2006,
+          "actual": 6.7,
+          "predicted": 10.4697
+        },
+        {
+          "fold": 2,
+          "year": 2007,
+          "actual": 6.7,
+          "predicted": 13.75
+        },
+        {
+          "fold": 2,
+          "year": 2008,
+          "actual": 8.9,
+          "predicted": 11.2239
+        },
+        {
+          "fold": 2,
+          "year": 2009,
+          "actual": 10.4,
+          "predicted": 11.5526
+        },
+        {
+          "fold": 3,
+          "year": 2010,
+          "actual": 7.9,
+          "predicted": 8.7091
+        },
+        {
+          "fold": 3,
+          "year": 2011,
+          "actual": 6.8,
+          "predicted": 8.3499
+        },
+        {
+          "fold": 3,
+          "year": 2012,
+          "actual": 6.4,
+          "predicted": 8.787
+        },
+        {
+          "fold": 3,
+          "year": 2013,
+          "actual": 9.3,
+          "predicted": 9.4709
+        },
+        {
+          "fold": 4,
+          "year": 2014,
+          "actual": 9.5,
+          "predicted": 8.3455
+        },
+        {
+          "fold": 4,
+          "year": 2015,
+          "actual": 6.4,
+          "predicted": 6.8097
+        },
+        {
+          "fold": 4,
+          "year": 2016,
+          "actual": 4.5,
+          "predicted": 7.3887
+        },
+        {
+          "fold": 4,
+          "year": 2017,
+          "actual": 4.3,
+          "predicted": 8.4801
+        },
+        {
+          "fold": 5,
+          "year": 2018,
+          "actual": 4.8,
+          "predicted": 6.3221
+        },
+        {
+          "fold": 5,
+          "year": 2019,
+          "actual": 5.5,
+          "predicted": 5.4052
+        },
+        {
+          "fold": 5,
+          "year": 2020,
+          "actual": 6.8,
+          "predicted": 6.3969
+        },
+        {
+          "fold": 5,
+          "year": 2021,
+          "actual": 6.5,
+          "predicted": 6.2272
+        }
+      ],
+      "time_series_folds": [
+        {
+          "fold": 1,
+          "train_years": "1998-2001",
+          "test_years": "2002-2005",
+          "n_train": 4,
+          "n_test": 4,
+          "mae": 3.2657,
+          "rmse": 3.6382,
+          "r2": -4.1466
+        },
+        {
+          "fold": 2,
+          "train_years": "1998-2005",
+          "test_years": "2006-2009",
+          "n_train": 8,
+          "n_test": 4,
+          "mae": 3.5741,
+          "rmse": 4.2024,
+          "r2": -6.1882
+        },
+        {
+          "fold": 3,
+          "train_years": "1998-2009",
+          "test_years": "2010-2013",
+          "n_train": 12,
+          "n_test": 4,
+          "mae": 1.2292,
+          "rmse": 1.4819,
+          "r2": -0.736
+        },
+        {
+          "fold": 4,
+          "train_years": "1998-2013",
+          "test_years": "2014-2017",
+          "n_train": 16,
+          "n_test": 4,
+          "mae": 2.1583,
+          "rmse": 2.6134,
+          "r2": -0.5676
+        },
+        {
+          "fold": 5,
+          "train_years": "1998-2017",
+          "test_years": "2018-2021",
+          "n_train": 20,
+          "n_test": 4,
+          "mae": 0.5732,
+          "rmse": 0.8004,
+          "r2": -0.0089
+        }
+      ]
+    },
+    "Stacking Ensemble (ExtraTrees + Ridge)": {
+      "best_params": {
+        "et_max_depth": 2,
+        "et_min_samples_leaf": 3,
+        "meta_alpha": 5.0
+      },
+      "loocv": {
+        "mae": 5.5831,
+        "rmse": 6.6177,
+        "r2": -3.0626
+      },
+      "loocv_predictions": [
+        0.6748,
+        4.311,
+        3.2723,
+        3.8799,
+        3.3344,
+        6.3491,
+        6.923,
+        6.5227,
+        7.3125,
+        9.1115,
+        7.2629,
+        8.5938,
+        9.866,
+        9.8713,
+        9.6418,
+        11.3777,
+        12.5494,
+        12.3471,
+        13.2452,
+        13.3991,
+        12.9176,
+        12.8181,
+        12.1169,
+        10.5441
+      ],
+      "time_series_split": {
+        "mae": 4.7407,
+        "rmse": 5.0964,
+        "r2": -3.6729
+      },
+      "time_series_predictions": [
+        {
+          "fold": 1,
+          "year": 2002,
+          "actual": 13.2,
+          "predicted": 14.5714
+        },
+        {
+          "fold": 1,
+          "year": 2003,
+          "actual": 11.5,
+          "predicted": 14.4813
+        },
+        {
+          "fold": 1,
+          "year": 2004,
+          "actual": 10.4,
+          "predicted": 14.0022
+        },
+        {
+          "fold": 1,
+          "year": 2005,
+          "actual": 8.8,
+          "predicted": 14.4075
+        },
+        {
+          "fold": 2,
+          "year": 2006,
+          "actual": 6.7,
+          "predicted": 13.4725
+        },
+        {
+          "fold": 2,
+          "year": 2007,
+          "actual": 6.7,
+          "predicted": 12.3221
+        },
+        {
+          "fold": 2,
+          "year": 2008,
+          "actual": 8.9,
+          "predicted": 12.2084
+        },
+        {
+          "fold": 2,
+          "year": 2009,
+          "actual": 10.4,
+          "predicted": 12.7742
+        },
+        {
+          "fold": 3,
+          "year": 2010,
+          "actual": 7.9,
+          "predicted": 12.9505
+        },
+        {
+          "fold": 3,
+          "year": 2011,
+          "actual": 6.8,
+          "predicted": 13.3047
+        },
+        {
+          "fold": 3,
+          "year": 2012,
+          "actual": 6.4,
+          "predicted": 12.6968
+        },
+        {
+          "fold": 3,
+          "year": 2013,
+          "actual": 9.3,
+          "predicted": 12.522
+        },
+        {
+          "fold": 4,
+          "year": 2014,
+          "actual": 9.5,
+          "predicted": 10.7235
+        },
+        {
+          "fold": 4,
+          "year": 2015,
+          "actual": 6.4,
+          "predicted": 11.5768
+        },
+        {
+          "fold": 4,
+          "year": 2016,
+          "actual": 4.5,
+          "predicted": 10.5978
+        },
+        {
+          "fold": 4,
+          "year": 2017,
+          "actual": 4.3,
+          "predicted": 10.1471
+        },
+        {
+          "fold": 5,
+          "year": 2018,
+          "actual": 4.8,
+          "predicted": 12.7884
+        },
+        {
+          "fold": 5,
+          "year": 2019,
+          "actual": 5.5,
+          "predicted": 12.7518
+        },
+        {
+          "fold": 5,
+          "year": 2020,
+          "actual": 6.8,
+          "predicted": 11.2195
+        },
+        {
+          "fold": 5,
+          "year": 2021,
+          "actual": 6.5,
+          "predicted": 10.5948
+        }
+      ],
+      "time_series_folds": [
+        {
+          "fold": 1,
+          "train_years": "1998-2001",
+          "test_years": "2002-2005",
+          "n_train": 4,
+          "n_test": 4,
+          "mae": 3.3906,
+          "rmse": 3.7144,
+          "r2": -4.3646
+        },
+        {
+          "fold": 2,
+          "train_years": "1998-2005",
+          "test_years": "2006-2009",
+          "n_train": 8,
+          "n_test": 4,
+          "mae": 4.5193,
+          "rmse": 4.8492,
+          "r2": -8.5708
+        },
+        {
+          "fold": 3,
+          "train_years": "1998-2009",
+          "test_years": "2010-2013",
+          "n_train": 12,
+          "n_test": 4,
+          "mae": 5.2685,
+          "rmse": 5.428,
+          "r2": -22.2907
+        },
+        {
+          "fold": 4,
+          "train_years": "1998-2013",
+          "test_years": "2014-2017",
+          "n_train": 16,
+          "n_test": 4,
+          "mae": 4.5863,
+          "rmse": 4.9917,
+          "r2": -4.719
+        },
+        {
+          "fold": 5,
+          "train_years": "1998-2017",
+          "test_years": "2018-2021",
+          "n_train": 20,
+          "n_test": 4,
+          "mae": 5.9386,
+          "rmse": 6.1786,
+          "r2": -59.1185
+        }
+      ]
+    }
+  },
+  "ridge_standardized_coefficients": {
+    "Log_Total_Assets": -2.235,
+    "Interest_Margin": -1.0491,
+    "Capital_Adequacy": -0.1538,
+    "Credit_Deposit_Ratio": 0.2288,
+    "Efficiency_Ratio": 0.4107,
+    "ROA_After_Tax": 1.3103
+  },
+  "years": [
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "actual_npl": [
+    12.1,
+    16.0,
+    13.8,
+    15.0,
+    13.2,
+    11.5,
+    10.4,
+    8.8,
+    6.7,
+    6.7,
+    8.9,
+    10.4,
+    7.9,
+    6.8,
+    6.4,
+    9.3,
+    9.5,
+    6.4,
+    4.5,
+    4.3,
+    4.8,
+    5.5,
+    6.8,
+    6.5
+  ],
+  "risk_thresholds": {
+    "low_max": 6.0,
+    "moderate_max": 10.0
+  },
+  "feature_stats": {
+    "Log_Total_Assets": {
+      "mean": 5.7517,
+      "std": 0.3495,
+      "min": 5.2,
+      "max": 6.32,
+      "median": 5.73
+    },
+    "Capital_Adequacy": {
+      "mean": 18.8375,
+      "std": 2.806,
+      "min": 14.6,
+      "max": 24.4,
+      "median": 18.85
+    },
+    "Credit_Deposit_Ratio": {
+      "mean": 57.5083,
+      "std": 6.6112,
+      "min": 43.8,
+      "max": 69.3,
+      "median": 56.4
+    },
+    "Efficiency_Ratio": {
+      "mean": 49.1292,
+      "std": 7.0721,
+      "min": 30.1,
+      "max": 63.8,
+      "median": 49.6
+    },
+    "Interest_Margin": {
+      "mean": 3.5292,
+      "std": 0.5894,
+      "min": 2.2,
+      "max": 4.8,
+      "median": 3.4
+    },
+    "ROA_After_Tax": {
+      "mean": 1.275,
+      "std": 0.5463,
+      "min": 0.4,
+      "max": 2.6,
+      "median": 1.2
+    }
+  },
+  "historical_summary": {
+    "n_years": 24,
+    "start_year": 1998,
+    "end_year": 2021,
+    "mean_npl": 8.8417,
+    "std_npl": 3.3539,
+    "min_npl": 4.3,
+    "max_npl": 16.0,
+    "median_npl": 8.35,
+    "latest_year": 2021,
+    "latest_npl": 6.5,
+    "latest_risk_tier": "MODERATE",
+    "risk_tier_counts": {
+      "LOW": 4,
+      "MODERATE": 12,
+      "ELEVATED": 8
+    }
+  },
+  "historical_series": [
+    {
+      "Year": 1998,
+      "NPL_Ratio": 12.1,
+      "ROA_After_Tax": 1.3,
+      "Log_Total_Assets": 5.2,
+      "Capital_Adequacy": 19.9,
+      "Credit_Deposit_Ratio": 64.6,
+      "Efficiency_Ratio": 45.8,
+      "Interest_Margin": 3.0,
+      "risk_tier": "ELEVATED"
+    },
+    {
+      "Year": 1999,
+      "NPL_Ratio": 16.0,
+      "ROA_After_Tax": 1.4,
+      "Log_Total_Assets": 5.25,
+      "Capital_Adequacy": 18.2,
+      "Credit_Deposit_Ratio": 69.3,
+      "Efficiency_Ratio": 45.9,
+      "Interest_Margin": 3.2,
+      "risk_tier": "ELEVATED"
+    },
+    {
+      "Year": 2000,
+      "NPL_Ratio": 13.8,
+      "ROA_After_Tax": 1.2,
+      "Log_Total_Assets": 5.3,
+      "Capital_Adequacy": 18.5,
+      "Credit_Deposit_Ratio": 68.7,
+      "Efficiency_Ratio": 55.0,
+      "Interest_Margin": 3.3,
+      "risk_tier": "ELEVATED"
+    },
+    {
+      "Year": 2001,
+      "NPL_Ratio": 15.0,
+      "ROA_After_Tax": 1.1,
+      "Log_Total_Assets": 5.34,
+      "Capital_Adequacy": 19.1,
+      "Credit_Deposit_Ratio": 61.5,
+      "Efficiency_Ratio": 53.4,
+      "Interest_Margin": 2.9,
+      "risk_tier": "ELEVATED"
+    },
+    {
+      "Year": 2002,
+      "NPL_Ratio": 13.2,
+      "ROA_After_Tax": 1.7,
+      "Log_Total_Assets": 5.37,
+      "Capital_Adequacy": 22.4,
+      "Credit_Deposit_Ratio": 54.1,
+      "Efficiency_Ratio": 46.4,
+      "Interest_Margin": 3.5,
+      "risk_tier": "ELEVATED"
+    },
+    {
+      "Year": 2003,
+      "NPL_Ratio": 11.5,
+      "ROA_After_Tax": 2.5,
+      "Log_Total_Assets": 5.44,
+      "Capital_Adequacy": 23.0,
+      "Credit_Deposit_Ratio": 52.3,
+      "Efficiency_Ratio": 43.1,
+      "Interest_Margin": 4.8,
+      "risk_tier": "ELEVATED"
+    },
+    {
+      "Year": 2004,
+      "NPL_Ratio": 10.4,
+      "ROA_After_Tax": 2.0,
+      "Log_Total_Assets": 5.49,
+      "Capital_Adequacy": 19.3,
+      "Credit_Deposit_Ratio": 52.5,
+      "Efficiency_Ratio": 44.8,
+      "Interest_Margin": 4.6,
+      "risk_tier": "ELEVATED"
+    },
+    {
+      "Year": 2005,
+      "NPL_Ratio": 8.8,
+      "ROA_After_Tax": 1.6,
+      "Log_Total_Assets": 5.5,
+      "Capital_Adequacy": 21.7,
+      "Credit_Deposit_Ratio": 43.8,
+      "Efficiency_Ratio": 54.5,
+      "Interest_Margin": 4.1,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2006,
+      "NPL_Ratio": 6.7,
+      "ROA_After_Tax": 1.1,
+      "Log_Total_Assets": 5.55,
+      "Capital_Adequacy": 19.8,
+      "Credit_Deposit_Ratio": 53.5,
+      "Efficiency_Ratio": 44.7,
+      "Interest_Margin": 4.2,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2007,
+      "NPL_Ratio": 6.7,
+      "ROA_After_Tax": 0.9,
+      "Log_Total_Assets": 5.61,
+      "Capital_Adequacy": 14.6,
+      "Credit_Deposit_Ratio": 58.9,
+      "Efficiency_Ratio": 47.6,
+      "Interest_Margin": 3.5,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2008,
+      "NPL_Ratio": 8.9,
+      "ROA_After_Tax": 0.6,
+      "Log_Total_Assets": 5.64,
+      "Capital_Adequacy": 21.0,
+      "Credit_Deposit_Ratio": 56.0,
+      "Efficiency_Ratio": 51.0,
+      "Interest_Margin": 2.9,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2009,
+      "NPL_Ratio": 10.4,
+      "ROA_After_Tax": 1.4,
+      "Log_Total_Assets": 5.7,
+      "Capital_Adequacy": 22.0,
+      "Credit_Deposit_Ratio": 49.7,
+      "Efficiency_Ratio": 40.8,
+      "Interest_Margin": 3.4,
+      "risk_tier": "ELEVATED"
+    },
+    {
+      "Year": 2010,
+      "NPL_Ratio": 7.9,
+      "ROA_After_Tax": 2.6,
+      "Log_Total_Assets": 5.76,
+      "Capital_Adequacy": 24.4,
+      "Credit_Deposit_Ratio": 48.8,
+      "Efficiency_Ratio": 30.1,
+      "Interest_Margin": 4.1,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2011,
+      "NPL_Ratio": 6.8,
+      "ROA_After_Tax": 1.7,
+      "Log_Total_Assets": 5.83,
+      "Capital_Adequacy": 20.2,
+      "Credit_Deposit_Ratio": 52.9,
+      "Efficiency_Ratio": 41.9,
+      "Interest_Margin": 4.0,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2012,
+      "NPL_Ratio": 6.4,
+      "ROA_After_Tax": 1.3,
+      "Log_Total_Assets": 5.87,
+      "Capital_Adequacy": 20.5,
+      "Credit_Deposit_Ratio": 56.5,
+      "Efficiency_Ratio": 49.9,
+      "Interest_Margin": 3.3,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2013,
+      "NPL_Ratio": 9.3,
+      "ROA_After_Tax": 0.8,
+      "Log_Total_Assets": 5.96,
+      "Capital_Adequacy": 18.6,
+      "Credit_Deposit_Ratio": 56.3,
+      "Efficiency_Ratio": 60.1,
+      "Interest_Margin": 2.2,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2014,
+      "NPL_Ratio": 9.5,
+      "ROA_After_Tax": 1.2,
+      "Log_Total_Assets": 6.04,
+      "Capital_Adequacy": 18.6,
+      "Credit_Deposit_Ratio": 62.1,
+      "Efficiency_Ratio": 49.9,
+      "Interest_Margin": 3.1,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2015,
+      "NPL_Ratio": 6.4,
+      "ROA_After_Tax": 1.1,
+      "Log_Total_Assets": 6.04,
+      "Capital_Adequacy": 16.6,
+      "Credit_Deposit_Ratio": 59.8,
+      "Efficiency_Ratio": 50.2,
+      "Interest_Margin": 3.8,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2016,
+      "NPL_Ratio": 4.5,
+      "ROA_After_Tax": 1.0,
+      "Log_Total_Assets": 6.08,
+      "Capital_Adequacy": 15.3,
+      "Credit_Deposit_Ratio": 63.0,
+      "Efficiency_Ratio": 51.5,
+      "Interest_Margin": 3.5,
+      "risk_tier": "LOW"
+    },
+    {
+      "Year": 2017,
+      "NPL_Ratio": 4.3,
+      "ROA_After_Tax": 1.0,
+      "Log_Total_Assets": 6.14,
+      "Capital_Adequacy": 16.3,
+      "Credit_Deposit_Ratio": 65.6,
+      "Efficiency_Ratio": 49.3,
+      "Interest_Margin": 3.2,
+      "risk_tier": "LOW"
+    },
+    {
+      "Year": 2018,
+      "NPL_Ratio": 4.8,
+      "ROA_After_Tax": 0.5,
+      "Log_Total_Assets": 6.15,
+      "Capital_Adequacy": 17.1,
+      "Credit_Deposit_Ratio": 65.7,
+      "Efficiency_Ratio": 63.8,
+      "Interest_Margin": 3.2,
+      "risk_tier": "LOW"
+    },
+    {
+      "Year": 2019,
+      "NPL_Ratio": 5.5,
+      "ROA_After_Tax": 0.4,
+      "Log_Total_Assets": 6.2,
+      "Capital_Adequacy": 15.6,
+      "Credit_Deposit_Ratio": 59.5,
+      "Efficiency_Ratio": 60.1,
+      "Interest_Margin": 3.4,
+      "risk_tier": "LOW"
+    },
+    {
+      "Year": 2020,
+      "NPL_Ratio": 6.8,
+      "ROA_After_Tax": 0.9,
+      "Log_Total_Assets": 6.26,
+      "Capital_Adequacy": 14.8,
+      "Credit_Deposit_Ratio": 52.6,
+      "Efficiency_Ratio": 52.0,
+      "Interest_Margin": 3.4,
+      "risk_tier": "MODERATE"
+    },
+    {
+      "Year": 2021,
+      "NPL_Ratio": 6.5,
+      "ROA_After_Tax": 1.3,
+      "Log_Total_Assets": 6.32,
+      "Capital_Adequacy": 14.6,
+      "Credit_Deposit_Ratio": 52.5,
+      "Efficiency_Ratio": 47.3,
+      "Interest_Margin": 4.1,
+      "risk_tier": "MODERATE"
+    }
+  ],
+  "trained_at": "2026-12-29T15:58:14.683524+00:00"
+}
